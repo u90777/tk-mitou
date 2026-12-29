@@ -13,15 +13,16 @@
   const HITOTSUBU_DOWNLOAD_URL = 'https://u90777.github.io/hitotsubu-no-suna/';
 
   /**
-   * コンゴ共和国（ブラザヴィル）の祝日一覧
+   * コンゴ共和国（ブラザヴィル）の固定法定祝日（7日）
    */
-  const CONGO_HOLIDAYS = [
-    { month: 1, day: 1, name: '元日' },
-    { month: 5, day: 1, name: 'メーデー' },
-    { month: 6, day: 10, name: '国民最高会議記念日' },
-    { month: 8, day: 15, name: '国民記念日と聖母の被昇天' },
-    { month: 11, day: 1, name: '諸聖人の日' },
-    { month: 12, day: 25, name: 'クリスマス' },
+  const CONGO_FIXED_HOLIDAYS = [
+    { month: 1, day: 1, name: '元日', isMovable: false },
+    { month: 5, day: 1, name: 'メーデー', isMovable: false },
+    { month: 6, day: 10, name: '国民最高会議記念日（和解の日）', isMovable: false },
+    { month: 8, day: 15, name: '国民記念日と聖母の被昇天', isMovable: false },
+    { month: 11, day: 1, name: '諸聖人の日', isMovable: false },
+    { month: 11, day: 28, name: '共和国記念日', isMovable: false },
+    { month: 12, day: 25, name: 'クリスマス', isMovable: false },
   ];
 
   const LEGAL_DOCS = {
@@ -36,21 +37,84 @@
     sitepolicy: {
       title: 'サイトポリシー・ご利用条件',
       paragraphs: [
-        '当ウェブサイトは TK. Mitou（本社所在地：オリュンポス山）により運営されています。',
+        '当ウェブサイトは TK. Mitou により運営されています。',
         '当サイト内の表記は「余白に戯言を。」「無駄な落書き。」という理念体系のもと掲載されており、予告なく内容の更新または空虚化を行う場合があります。',
-        '営業時間（丑三つ時から酔いが冷めるまで）以外であっても、静的サイトとして閲覧可能です。',
+        '当サイトは静的ウェブサイトとして常時閲覧可能です。',
       ],
     },
     disclaimer: {
       title: '免責事項',
       paragraphs: [
-        '当サイトに掲載されている「コンゴの予定」は、コンゴ共和国（ブラザヴィル）の主要祝日6日程から現在日付に最も近いものを自動表示するものであり、コンゴ民主共和国とは異なります。',
+        '当サイトに掲載されている「コンゴの予定」は、コンゴ共和国（ブラザヴィル）の法定祝日全10日程（固定7日・移動祝日3日）から現在日付に最も近いものを自動表示するものであり、コンゴ民主共和国とは異なります。',
         '当組織の年間売上高・資本金・主要取引先・採用情報・代表者に関する記述は設立時点の公式情報に基づきます。',
       ],
     },
   };
 
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+  /**
+   * グレゴリオ暦の復活祭（イースターサンデー）を算出する（Meeus/Jones/Butcher法）
+   * @param {number} year
+   */
+  function getEasterSunday(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  function addDays(baseDate, days) {
+    return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + days);
+  }
+
+  /**
+   * 指定年のコンゴ共和国（ブラザヴィル）法定祝日全10日を日付昇順で返す
+   * @param {number} year
+   */
+  function getCongoHolidaysForYear(year) {
+    const easter = getEasterSunday(year);
+    const movableSpecs = [
+      { offset: 1, name: '復活祭の月曜日（イースターマンデー）' },
+      { offset: 39, name: 'キリスト昇天祭' },
+      { offset: 50, name: '聖霊降臨祭の月曜日（ペンテコステ）' },
+    ];
+
+    const list = CONGO_FIXED_HOLIDAYS.map((h) => ({
+      year,
+      month: h.month,
+      day: h.day,
+      name: h.name,
+      isMovable: false,
+      date: new Date(year, h.month - 1, h.day),
+    }));
+
+    for (const spec of movableSpecs) {
+      const d = addDays(easter, spec.offset);
+      list.push({
+        year: d.getFullYear(),
+        month: d.getMonth() + 1,
+        day: d.getDate(),
+        name: spec.name,
+        isMovable: true,
+        date: d,
+      });
+    }
+
+    list.sort((a, b) => a.date.getTime() - b.date.getTime());
+    return list;
+  }
 
   function getClosestCongoHoliday(referenceDate = new Date()) {
     const today = new Date(
@@ -62,10 +126,10 @@
 
     let best = null;
 
-    for (const holiday of CONGO_HOLIDAYS) {
-      for (const candidateYear of [year - 1, year, year + 1]) {
-        const candidateDate = new Date(candidateYear, holiday.month - 1, holiday.day);
-        const diffDays = Math.round((candidateDate.getTime() - today.getTime()) / MS_PER_DAY);
+    for (const candidateYear of [year - 1, year, year + 1]) {
+      const holidays = getCongoHolidaysForYear(candidateYear);
+      for (const holiday of holidays) {
+        const diffDays = Math.round((holiday.date.getTime() - today.getTime()) / MS_PER_DAY);
         const absDays = Math.abs(diffDays);
 
         if (
@@ -75,8 +139,6 @@
         ) {
           best = {
             ...holiday,
-            date: candidateDate,
-            year: candidateYear,
             diffDays,
             absDays,
           };
@@ -116,7 +178,7 @@
     }
     if (deltaEl) deltaEl.textContent = deltaText;
 
-    const proximityPct = Math.max(8, Math.min(100, Math.round((1 - closest.absDays / 65) * 100)));
+    const proximityPct = Math.max(8, Math.min(100, Math.round((1 - closest.absDays / 60) * 100)));
     if (meterPctEl) meterPctEl.textContent = `近接度 ${proximityPct}%`;
     if (meterFillEl) {
       window.setTimeout(() => {
@@ -133,14 +195,22 @@
       topicTextEl.textContent = `コンゴ共和国：${closest.month}月${closest.day}日「${closest.name}」（${deltaText}）`;
     }
 
+    const displayYear = closest.year;
+    const summaryEl = document.getElementById('congo-drawer-summary');
+    if (summaryEl) {
+      summaryEl.textContent = `コンゴ共和国の年間法定祝日一覧（${displayYear}年・全10日程）を表示`;
+    }
+
     const listEl = document.getElementById('congo-all-list');
     if (listEl) {
       listEl.innerHTML = '';
-      for (const h of CONGO_HOLIDAYS) {
-        const isClosest = h.month === closest.month && h.day === closest.day;
+      const yearHolidays = getCongoHolidaysForYear(displayYear);
+      for (const h of yearHolidays) {
+        const isClosest = h.month === closest.month && h.day === closest.day && h.year === closest.year;
         const li = document.createElement('li');
         li.className = `congo-all-item${isClosest ? ' is-closest' : ''}`;
-        li.innerHTML = `<span>${h.month}月${h.day}日：${h.name}</span>${
+        const movableTag = h.isMovable ? ' ※移動祝日' : '';
+        li.innerHTML = `<span>${h.month}月${h.day}日：${h.name}${movableTag}</span>${
           isClosest ? '<span class="congo-closest-pill">直近</span>' : ''
         }`;
         listEl.appendChild(li);
@@ -425,7 +495,9 @@
 
   window.TKMitou = {
     HITOTSUBU_DOWNLOAD_URL,
-    CONGO_HOLIDAYS,
+    CONGO_FIXED_HOLIDAYS,
+    getEasterSunday,
+    getCongoHolidaysForYear,
     getClosestCongoHoliday,
   };
 
