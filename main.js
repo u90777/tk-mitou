@@ -235,8 +235,19 @@
   }
 
   function setupScrollReveal() {
-    const targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const targets = Array.from(document.querySelectorAll('.reveal, .reveal-left, .reveal-right'));
     if (!targets.length) return;
+
+    const revealVisibleInViewport = () => {
+      const viewH = window.innerHeight || document.documentElement.clientHeight || 800;
+      targets.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewH + 80 && rect.bottom >= -80) {
+          el.classList.add('is-visible');
+        }
+      });
+    };
 
     if (!('IntersectionObserver' in window)) {
       targets.forEach((el) => el.classList.add('is-visible'));
@@ -252,10 +263,12 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     targets.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+    revealVisibleInViewport();
   }
 
   function setupScrollChrome() {

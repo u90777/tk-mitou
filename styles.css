@@ -72,6 +72,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -2233,15 +2234,41 @@ button {
   .topics-bar, .philosophy-layout, .message-grid, .work-card,
   .congo-body-grid, .hq-banner, .footer-top { grid-template-columns: 1fr; }
   .topics-head { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.75rem; padding: 0.85rem 1.25rem; }
-  .exec-card { max-width: 240px; }
-  .work-media, .congo-illustration { border-right: none; border-bottom: 1px solid var(--border); aspect-ratio: 16 / 9; }
+  .exec-card { max-width: 220px; width: 100%; margin-inline: auto; }
+  .work-media,
+  .congo-illustration,
+  .section-visual-media,
+  .illustration-img-wrap,
+  .hq-banner-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .work-media img,
+  .congo-illustration img,
+  .section-visual-media img,
+  .illustration-img-wrap img,
+  .hq-banner-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
   .hero-scroll-hint { display: none; }
 }
 
 @media (max-width: 640px) {
   .utility-left .utility-hours, .utility-divider { display: none; }
-  .hero { min-height: 480px; }
-  .hero-overlay { background: linear-gradient(180deg, rgba(11, 31, 58, 0.88) 0%, rgba(11, 31, 58, 0.82) 100%); }
+  .hero {
+    min-height: 410px;
+    padding-block: 3.5rem 5rem;
+  }
+  .hero-bg-layer {
+    background-position: center center;
+  }
+  .hero-overlay { background: linear-gradient(180deg, rgba(11, 31, 58, 0.86) 0%, rgba(11, 31, 58, 0.8) 100%); }
   .mvv-grid, .congo-all-list, .org-dept-grid, .welfare-grid { grid-template-columns: 1fr; }
   .org-node-root, .org-node-proxy, .org-node-audit { min-width: 0; width: 100%; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
