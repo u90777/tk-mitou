@@ -493,6 +493,99 @@
     });
   }
 
+  function setupSiteSearch() {
+    const openBtn = document.getElementById('search-open-btn');
+    const backdrop = document.getElementById('search-modal-backdrop');
+    const closeBtn = document.getElementById('search-modal-close');
+    const input = document.getElementById('site-search-input');
+    const resultsEl = document.getElementById('site-search-results');
+    if (!openBtn || !backdrop || !closeBtn || !input || !resultsEl) return;
+
+    const index = [
+      { title: '事業内容（OUR BUSINESS）', desc: 'デジタルゲーム配信・神財コンサルティング・余白研究・コンゴ祝日モニタリング', href: '#business', keys: '事業 ゲーム 配信 神財 コンサルティング 人材 余白 戯言 コンゴ' },
+      { title: '企業理念（MVV）', desc: 'パーパス：TK. ／ ビジョン：余白に戯言を。 ／ ミッション：無駄な落書き。 ／ バリュー：空虚であれ。', href: '#philosophy', keys: '理念 パーパス ビジョン ミッション バリュー 空虚 落書き 戯言 TK' },
+      { title: '代表者挨拶・代表者代理人挨拶', desc: '代表者 無 ／ 代表者代理人 ソフィスト・ディオニュソス（石膏頭）', href: '#message', keys: '挨拶 代表者 無 代理人 ソフィスト ディオニュソス 運命 慈愛 石膏' },
+      { title: '組織図・役員一覧', desc: '代表者 無 → 代表者代理人 ソフィスト・ディオニュソス（全8部門の部長兼任）', href: '#organization', keys: '組織図 役員 部長 兼任 経営企画 総務 人事 財務 法務 情シス ディオニュソス' },
+      { title: '社史・公開作品『ひとつぶのすな』', desc: '2026年12月19日設立・公開／Android・PC対応／無料RPG', href: '#works', keys: '社史 沿革 作品 ゲーム ひとつぶのすな こまどり ベニ ダウンロード Android PC' },
+      { title: 'IR情報・株価・中期経営計画 TK. 2030・ESG', desc: '証券コード0000・株価0円・決算期無・統合報告書・ガバナンス認証', href: '#ir-esg', keys: 'IR 株価 株式 決算 売上 資本金 0円 中期経営計画 2030 ESG ガバナンス 認証' },
+      { title: 'コンゴの予定（法定祝日 全10日程）', desc: 'コンゴ共和国の法定祝日から現在日に最も近い日程を自動表示', href: '#congo', keys: 'コンゴ 祝日 予定 元日 メーデー 共和国記念日 復活祭 クリスマス' },
+      { title: '組織概要・本社アクセス', desc: '設立日・資本金0円・社員0人（神1柱）・本社所在地・営業時間・加盟団体', href: '#profile', keys: '組織概要 会社概要 資本金 社員 神 営業時間 本社 アクセス 十二柱' },
+      { title: '充実の福利厚生（全12項目）', desc: '社会保険・家賃補助・交通費・賞与・退職金・有給などの導入状況', href: '#welfare', keys: '福利厚生 家賃補助 住宅手当 交通費 社会保険 賞与 退職金 有給 無' },
+      { title: 'ブランド・プレスキット', desc: '公式TKロゴ・ブランドカラー規定（ワンクリックコピー）・OGP素材', href: '#brand-kit', keys: 'ブランド ロゴ カラー プレスキット OGP 素材' },
+      { title: 'よくある質問・お問い合わせ窓口', desc: 'Q.これは何ですか？ ／ 連絡手段：無', href: '#faq', keys: 'FAQ 質問 これは何 俺が知りたい 問い合わせ 連絡手段 無' },
+      { title: '採用情報（RECRUIT）', desc: '現在の採用情報：無', href: '#recruit', keys: '採用 求人 募集 無' },
+    ];
+
+    const renderResults = (query) => {
+      const q = query.trim().toLowerCase();
+      const matched = q
+        ? index.filter((item) => `${item.title} ${item.desc} ${item.keys}`.toLowerCase().includes(q))
+        : index.slice(0, 6);
+
+      if (!matched.length) {
+        resultsEl.innerHTML = '<li class="search-empty">該当するページが見つかりませんでした（無）。</li>';
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (item) =>
+            `<li class="search-result-item"><a href="${item.href}"><span class="search-result-title">${item.title}</span><span class="search-result-desc">${item.desc}</span></a></li>`
+        )
+        .join('');
+
+      resultsEl.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          backdrop.hidden = true;
+        });
+      });
+    };
+
+    const openModal = () => {
+      backdrop.hidden = false;
+      renderResults(input.value);
+      window.setTimeout(() => input.focus(), 30);
+    };
+
+    const closeModal = () => {
+      backdrop.hidden = true;
+    };
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    input.addEventListener('input', () => renderResults(input.value));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeModal();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openModal();
+      }
+    });
+  }
+
+  function setupBrandSwatches() {
+    const buttons = document.querySelectorAll('[data-copy-hex]');
+    const toast = document.getElementById('brand-copy-toast');
+    if (!buttons.length || !toast) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const hex = btn.dataset.copyHex;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(hex);
+          }
+          toast.textContent = `カラーコード ${hex} をクリップボードにコピーしました。`;
+        } catch (_) {
+          toast.textContent = `カラーコード：${hex}`;
+        }
+      });
+    });
+  }
+
   window.TKMitou = {
     HITOTSUBU_DOWNLOAD_URL,
     CONGO_FIXED_HOLIDAYS,
@@ -512,5 +605,7 @@
     setupLegalModal();
     setupCookieBanner();
     setupMobileNav();
+    setupSiteSearch();
+    setupBrandSwatches();
   });
 })();

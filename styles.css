@@ -882,12 +882,12 @@ button {
 }
 
 /* ==========================================================================
-   Our Business (事業内容 — 3 Corporate Pillars)
+   Our Business (事業内容 — 4 Corporate Pillars)
    ========================================================================== */
 
 .business-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -2277,6 +2277,553 @@ button {
 .page-top-btn.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .page-top-btn:hover { background-color: var(--navy-700); transform: translateY(-2px); }
 
+/* ==========================================================================
+   Header Search Button & Search Modal (サイト内検索)
+   ========================================================================== */
+
+.header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.search-open-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: inline-grid;
+  place-items: center;
+  color: var(--navy-900);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.search-open-btn:hover,
+.search-open-btn:focus-visible {
+  border-color: var(--navy-700);
+  background-color: var(--navy-soft);
+  color: var(--navy-700);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  background-color: var(--bg-tint);
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.search-results {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  max-height: 290px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-light);
+}
+
+.search-result-item a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.15s;
+}
+
+.search-result-item a:hover {
+  background-color: var(--bg-tint);
+}
+
+.search-result-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.search-result-desc {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.search-empty {
+  padding: 1.15rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Stakeholder Quick Navigation (目的別のご案内)
+   ========================================================================== */
+
+.stakeholder-section {
+  padding-block: 1.75rem 2.5rem;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.stakeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.stakeholder-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.2s, border-color 0.2s;
+}
+
+.stakeholder-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--bg-white);
+  border-color: var(--navy-700);
+  box-shadow: var(--shadow-hover);
+}
+
+.stakeholder-en {
+  font-family: var(--font-en);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy-700);
+  text-transform: uppercase;
+}
+
+.stakeholder-title {
+  margin: 0.2rem 0 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.stakeholder-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.77rem;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+
+.stakeholder-arrow {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-700);
+}
+
+/* ==========================================================================
+   Board of Directors (役員一覧)
+   ========================================================================== */
+
+.board-block {
+  margin-top: 2.75rem;
+}
+
+.board-bio-details {
+  margin-top: 0.45rem;
+}
+
+.board-bio-details summary {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  cursor: pointer;
+}
+
+.board-bio-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Stock Ticker Widget, IR Calendar & Mid-Term Plan (TK. Vision 2030)
+   ========================================================================== */
+
+.stock-widget {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+}
+
+.stock-head {
+  background-color: var(--navy-900);
+  color: #ffffff;
+  padding: 0.75rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+.stock-code {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-accent);
+}
+
+.stock-body {
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+}
+
+.stock-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.stock-kpi-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.stock-kpi-val {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  margin-top: 0.1rem;
+}
+
+.stock-kpi-delta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-left: 0.35rem;
+}
+
+.stock-chart-box {
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem 0.65rem;
+}
+
+.stock-chart-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.midterm-card {
+  margin-top: 1.75rem;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
+  box-shadow: var(--shadow-card);
+}
+
+.midterm-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.midterm-badge {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--navy-700);
+}
+
+.midterm-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.midterm-period {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  background-color: var(--bg-tint);
+  padding: 0.25rem 0.75rem;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+.midterm-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.phase-box {
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1.2rem;
+}
+
+.phase-num {
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy-700);
+}
+
+.phase-title {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.phase-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+.ir-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ir-cal-item {
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+.ir-cal-q {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--navy-700);
+  margin-bottom: 0.2rem;
+}
+
+.ir-cal-name {
+  display: block;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.ir-cal-val {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Governance Certifications & Brand Media Kit
+   ========================================================================== */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.cert-badge-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-card);
+}
+
+.cert-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--navy-700);
+}
+
+.cert-seal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gold-accent);
+}
+
+.cert-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.cert-desc {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--text-sub);
+  line-height: 1.65;
+}
+
+.brand-kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.brand-kit-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.brand-logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.brand-logo-preview img {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.swatch-btn:hover {
+  border-color: var(--navy-700);
+  background-color: var(--bg-white);
+}
+
+.swatch-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(11, 31, 58, 0.16);
+  flex-shrink: 0;
+}
+
+.swatch-name {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.swatch-hex {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.kit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.kit-dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  background-color: var(--navy-soft);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+
+.kit-dl-link:hover {
+  background-color: #d7e4f5;
+}
+
+.copy-toast {
+  font-size: 0.76rem;
+  color: var(--navy-700);
+  min-height: 1.3em;
+  margin: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-bg-layer, .hero-anim, .hero-scroll-track::after, .live-dot, .recruit-bg-decor {
     animation: none; opacity: 1; transform: none;
@@ -2287,9 +2834,10 @@ button {
 @media (max-width: 960px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-flex; }
-  .metrics-grid, .org-dept-grid, .welfare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics-grid, .org-dept-grid, .welfare-grid, .stakeholder-grid, .cert-grid, .ir-calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .org-bus-bar, .org-dept-card::before { display: none; }
   .business-grid, .esg-grid, .ir-grid, .faq-contact-grid, .section-visual-banner,
+  .stock-body, .midterm-phases, .brand-kit-grid,
   .topics-bar, .philosophy-layout, .message-grid, .work-card,
   .congo-body-grid, .hq-banner, .footer-top { grid-template-columns: 1fr; }
   .topics-head { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.75rem; padding: 0.85rem 1.25rem; }
@@ -2328,7 +2876,8 @@ button {
     background-position: center center;
   }
   .hero-overlay { background: linear-gradient(180deg, rgba(11, 31, 58, 0.86) 0%, rgba(11, 31, 58, 0.8) 100%); }
-  .mvv-grid, .congo-all-list, .org-dept-grid, .welfare-grid { grid-template-columns: 1fr; }
+  .mvv-grid, .congo-all-list, .org-dept-grid, .welfare-grid,
+  .stakeholder-grid, .cert-grid, .ir-calendar-grid, .swatch-grid { grid-template-columns: 1fr; }
   .org-node-root, .org-node-proxy, .org-node-audit { min-width: 0; width: 100%; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
   .topics-item a { flex-wrap: wrap; gap: 0.4rem 0.65rem; }

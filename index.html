@@ -27,7 +27,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=20261229f" />
+  <link rel="stylesheet" href="./styles.css?v=20261229g" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">本文へスキップ</a>
@@ -72,7 +72,7 @@
         <a class="nav-link" href="#business">事業内容</a>
         <a class="nav-link" href="#philosophy">企業理念</a>
         <a class="nav-link" href="#message">挨拶</a>
-        <a class="nav-link" href="#organization">組織図</a>
+        <a class="nav-link" href="#organization">組織・役員</a>
         <a class="nav-link" href="#works">社史・作品</a>
         <a class="nav-link" href="#ir-esg">IR・ESG</a>
         <a class="nav-link" href="#congo">コンゴの予定</a>
@@ -80,19 +80,33 @@
         <a class="nav-cta" href="#recruit">採用情報</a>
       </nav>
 
-      <button
-        id="menu-toggle"
-        class="menu-toggle"
-        type="button"
-        aria-label="メニューを開閉する"
-        aria-expanded="false"
-        aria-controls="nav-mobile"
-      >
-        <span class="menu-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-        </span>
-      </button>
+      <div class="header-tools">
+        <button
+          id="search-open-btn"
+          class="search-open-btn"
+          type="button"
+          aria-label="サイト内検索を開く"
+          title="サイト内検索 (Ctrl+K)"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+        </button>
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="メニューを開閉する"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+        >
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -232,6 +246,49 @@
       </div>
     </div>
 
+    <!-- For Stakeholders — Quick Navigation -->
+    <section class="stakeholder-section" aria-label="目的別のご案内">
+      <div class="container">
+        <div class="stakeholder-grid reveal">
+          <a class="stakeholder-card" href="#works">
+            <div>
+              <span class="stakeholder-en">FOR PLAYERS</span>
+              <h2 class="stakeholder-title">プレイヤーの皆様へ</h2>
+              <p class="stakeholder-sub">『ひとつぶのすな』最新情報・配布案内</p>
+            </div>
+            <span class="stakeholder-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="stakeholder-card" href="#ir-esg">
+            <div>
+              <span class="stakeholder-en">FOR INVESTORS</span>
+              <h2 class="stakeholder-title">株主・投資家の皆様へ</h2>
+              <p class="stakeholder-sub">株式情報・中期経営計画・IRカレンダー</p>
+            </div>
+            <span class="stakeholder-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="stakeholder-card" href="#welfare">
+            <div>
+              <span class="stakeholder-en">FOR CANDIDATES</span>
+              <h2 class="stakeholder-title">求職者の皆様へ</h2>
+              <p class="stakeholder-sub">充実の福利厚生・採用情報のご案内</p>
+            </div>
+            <span class="stakeholder-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="stakeholder-card" href="#congo">
+            <div>
+              <span class="stakeholder-en">FOR CONGO STAKEHOLDERS</span>
+              <h2 class="stakeholder-title">コンゴ共和国関係者の皆様へ</h2>
+              <p class="stakeholder-sub">法定祝日全10日程・直近スケジュール</p>
+            </div>
+            <span class="stakeholder-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- At A Glance — Corporate Key Figures -->
     <section class="metrics-section" aria-labelledby="metrics-heading">
       <div class="container">
@@ -283,7 +340,7 @@
         <header class="section-head reveal">
           <p class="section-en">OUR BUSINESS</p>
           <h2 class="section-title" id="business-heading">事業内容</h2>
-          <p class="section-desc">TK. Mitou は3つの領域を軸に、独自の活動を展開しています。</p>
+          <p class="section-desc">TK. Mitou は4つの領域を軸に、独自の事業活動を展開しています。</p>
         </header>
 
         <div class="section-visual-banner reveal">
@@ -299,9 +356,9 @@
           </div>
           <div class="section-visual-copy">
             <span class="section-visual-badge">VALUE CREATION</span>
-            <h3 class="section-visual-title">未到（To Come）の領域を拓く、三位一体の事業ポートフォリオ</h3>
+            <h3 class="section-visual-title">未到（To Come）の領域を拓く、4本柱の事業ポートフォリオ</h3>
             <p class="section-visual-text">
-              ゲーム配信・余白研究・コンゴ共和国祝日モニタリングの各領域を、全部門統括体制によって一気通貫で推進しています。
+              ゲーム配信・神財コンサルティング・余白研究・コンゴ共和国祝日モニタリングの各領域を、全部門統括体制によって一気通貫で推進しています。
             </p>
           </div>
         </div>
@@ -325,6 +382,20 @@
             <div>
               <div class="business-num">
                 <span>BUSINESS 02</span>
+                <span>DIVINE CAPITAL CONSULTING</span>
+              </div>
+              <h3 class="business-title">神財コンサルティング</h3>
+              <p class="business-text">
+                社員0人（神1柱）体制で培った知見をもとに、神財の採用・育成戦略、全部門兼任型タレントマネジメント、および空虚を前提とした組織変革をご支援します。
+              </p>
+            </div>
+            <a class="business-more" href="#organization">組織体制を見る →</a>
+          </article>
+
+          <article class="business-card reveal delay-2">
+            <div>
+              <div class="business-num">
+                <span>BUSINESS 03</span>
                 <span>MARGIN &amp; VOID R&amp;D</span>
               </div>
               <h3 class="business-title">余白・戯言研究事業</h3>
@@ -335,10 +406,10 @@
             <a class="business-more" href="#philosophy">企業理念を見る →</a>
           </article>
 
-          <article class="business-card reveal delay-2">
+          <article class="business-card reveal delay-3">
             <div>
               <div class="business-num">
-                <span>BUSINESS 03</span>
+                <span>BUSINESS 04</span>
                 <span>GLOBAL CALENDAR</span>
               </div>
               <h3 class="business-title">コンゴ祝日モニタリング事業</h3>
@@ -611,6 +682,41 @@
             ※2026年12月19日現在。社員数：0人（神1柱）のため、全8部門の部長職を代表者代理人 ソフィスト・ディオニュソスが兼任しております。
           </p>
         </div>
+
+        <div class="board-block">
+          <h3 class="subsection-title">役員一覧（Board of Directors）</h3>
+          <table class="corp-table" aria-label="TK. Mitou 役員一覧">
+            <tbody>
+              <tr>
+                <th scope="row">代表者</th>
+                <td>
+                  <strong>無</strong>
+                  <details class="board-bio-details">
+                    <summary>略歴・管掌領域を見る</summary>
+                    <ul class="board-bio-list">
+                      <li>2026年12月　TK. Mitou 設立・代表者就任</li>
+                      <li>管掌：沈黙、慈愛の付与、空虚の維持</li>
+                    </ul>
+                  </details>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">代表者代理人<br /><span style="font-size:0.76rem;font-weight:500;color:#728096;">兼 全8部門 部長</span></th>
+                <td>
+                  <strong>ソフィスト・ディオニュソス</strong>
+                  <details class="board-bio-details">
+                    <summary>略歴・管掌領域を見る</summary>
+                    <ul class="board-bio-list">
+                      <li>2026年12月　TK. Mitou 代表者代理人就任</li>
+                      <li>同月　経営企画・総務・人事・財務経理・法務コンプライアンス・開発配信・営業広報・情報システム 各部長を兼任</li>
+                      <li>管掌：全事業執行および運命の回転</li>
+                    </ul>
+                  </details>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -743,6 +849,57 @@
           </div>
         </div>
 
+        <!-- Stock & Market Information Widget -->
+        <div class="stock-widget reveal" aria-label="株式・市場情報">
+          <div class="stock-head">
+            <span>株式・市場指標（STOCK INFORMATION）</span>
+            <span class="stock-code">証券コード：0000（未上場・空虚市場）</span>
+          </div>
+          <div class="stock-body">
+            <div class="stock-kpis">
+              <div>
+                <span class="stock-kpi-label">現在値（終値）</span>
+                <span class="stock-kpi-val">0<span style="font-size:0.85rem;margin-left:2px;">円</span><span class="stock-kpi-delta">±0.00%</span></span>
+              </div>
+              <div>
+                <span class="stock-kpi-label">時価総額</span>
+                <span class="stock-kpi-val">0<span style="font-size:0.85rem;margin-left:2px;">円</span></span>
+              </div>
+              <div>
+                <span class="stock-kpi-label">発行済株式総数</span>
+                <span class="stock-kpi-val">0<span style="font-size:0.85rem;margin-left:2px;">株</span></span>
+              </div>
+              <div>
+                <span class="stock-kpi-label">信用格付</span>
+                <span class="stock-kpi-val">TK.<span class="stock-kpi-delta">見通し：空虚</span></span>
+              </div>
+            </div>
+
+            <div class="stock-chart-box">
+              <div class="stock-chart-title">
+                <span>直近5営業日 株価推移（円）</span>
+                <span>高値 0 ／ 安値 0</span>
+              </div>
+              <svg viewBox="0 0 360 88" width="100%" role="img" aria-label="株価0円フラットライン推移チャート">
+                <line x1="28" y1="14" x2="348" y2="14" stroke="#dce2ec" stroke-dasharray="3 3" />
+                <line x1="28" y1="44" x2="348" y2="44" stroke="#dce2ec" stroke-dasharray="3 3" />
+                <line x1="28" y1="68" x2="348" y2="68" stroke="#164075" stroke-width="2.5" />
+                <circle cx="48" cy="68" r="3.5" fill="#164075" />
+                <circle cx="118" cy="68" r="3.5" fill="#164075" />
+                <circle cx="188" cy="68" r="3.5" fill="#164075" />
+                <circle cx="258" cy="68" r="3.5" fill="#164075" />
+                <circle cx="328" cy="68" r="4.5" fill="#c9a441" stroke="#0b1f3a" stroke-width="1.5" />
+                <text x="6" y="71" font-size="10" fill="#728096" font-family="sans-serif">0</text>
+                <text x="36" y="84" font-size="9.5" fill="#728096" font-family="sans-serif">12/25</text>
+                <text x="106" y="84" font-size="9.5" fill="#728096" font-family="sans-serif">12/26</text>
+                <text x="176" y="84" font-size="9.5" fill="#728096" font-family="sans-serif">12/27</text>
+                <text x="246" y="84" font-size="9.5" fill="#728096" font-family="sans-serif">12/28</text>
+                <text x="316" y="84" font-size="9.5" fill="#0b1f3a" font-weight="700" font-family="sans-serif">12/29</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
         <div class="ir-grid">
           <div class="ir-chart-card reveal">
             <div>
@@ -818,6 +975,83 @@
               資本金0円・年間売上高無・主要取引先無・代表者無という無資産構造のもと、迅速な意思決定を維持しています。
             </p>
           </article>
+        </div>
+
+        <!-- Mid-Term Management Plan & IR Calendar -->
+        <div class="midterm-card reveal">
+          <div class="midterm-head">
+            <div>
+              <span class="midterm-badge">MID-TERM MANAGEMENT PLAN</span>
+              <h3 class="midterm-title">中期経営計画「TK. Vision 2030 — 余白の深化」</h3>
+            </div>
+            <span class="midterm-period">計画期間：2026年度 〜 2030年度</span>
+          </div>
+
+          <div class="midterm-phases">
+            <div class="phase-box">
+              <span class="phase-num">PHASE 01</span>
+              <h4 class="phase-title">作品基盤の継続拡充</h4>
+              <p class="phase-desc">『ひとつぶのすな』の自動更新を通じた長期展開および、未到（To Come）の新規タイトル構想を推進します。</p>
+            </div>
+            <div class="phase-box">
+              <span class="phase-num">PHASE 02</span>
+              <h4 class="phase-title">無負債・空虚経営の堅持</h4>
+              <p class="phase-desc">資本金0円・有利子負債0円・固定費ゼロ構造を維持し、外部環境に左右されない強固な財務基盤を守ります。</p>
+            </div>
+            <div class="phase-box">
+              <span class="phase-num">PHASE 03</span>
+              <h4 class="phase-title">コンゴ祝日開示の精度維持</h4>
+              <p class="phase-desc">移動祝日を含むコンゴ共和国法定祝日全10日程の自動算出精度100%を2030年度以降も継続します。</p>
+            </div>
+          </div>
+
+          <h4 class="subsection-title" style="font-size:0.94rem;margin-bottom:0.65rem;">IRカレンダー（年間開示予定）</h4>
+          <div class="ir-calendar-grid">
+            <div class="ir-cal-item">
+              <span class="ir-cal-q">Q1 / Q2</span>
+              <span class="ir-cal-name">第1・第2四半期決算</span>
+              <span class="ir-cal-val">決算期「無」のため予定なし</span>
+            </div>
+            <div class="ir-cal-item">
+              <span class="ir-cal-q">Q3 / Q4</span>
+              <span class="ir-cal-name">第3四半期・本決算</span>
+              <span class="ir-cal-val">決算期「無」のため予定なし</span>
+            </div>
+            <div class="ir-cal-item">
+              <span class="ir-cal-q">AGM</span>
+              <span class="ir-cal-name">定時株主総会</span>
+              <span class="ir-cal-val">発行株式0株のため開催なし</span>
+            </div>
+            <div class="ir-cal-item">
+              <span class="ir-cal-q">DIVIDEND</span>
+              <span class="ir-cal-name">配当・株主優待</span>
+              <span class="ir-cal-val">無配（慈愛のみ付与）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Governance & Compliance Certifications -->
+        <div class="cert-grid reveal" aria-label="コンプライアンス・内部統制体制">
+          <div class="cert-badge-card">
+            <span class="cert-seal"><span class="cert-seal-dot"></span>SECURITY</span>
+            <h4 class="cert-title">情報セキュリティ基本方針</h4>
+            <p class="cert-desc">保有個人情報0件・静的配信によるゼロ漏洩構造を維持。</p>
+          </div>
+          <div class="cert-badge-card">
+            <span class="cert-seal"><span class="cert-seal-dot"></span>HELPLINE</span>
+            <h4 class="cert-title">内部通報窓口設置済</h4>
+            <p class="cert-desc">法務・コンプライアンス部長（兼任）管掌／連絡手段：無。</p>
+          </div>
+          <div class="cert-badge-card">
+            <span class="cert-seal"><span class="cert-seal-dot"></span>COMPLIANCE</span>
+            <h4 class="cert-title">反社会的勢力排除宣言</h4>
+            <p class="cert-desc">主要取引先「無」により一切の利害関係遮断を徹底。</p>
+          </div>
+          <div class="cert-badge-card">
+            <span class="cert-seal"><span class="cert-seal-dot"></span>BCP READY</span>
+            <h4 class="cert-title">事業継続計画（BCP）</h4>
+            <p class="cert-desc">静的サイト構成による24時間365日の無停止公開体制。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1166,7 +1400,71 @@
       </div>
     </section>
 
-    <!-- 11. Recruit -->
+    <!-- 11. Brand & Media Kit -->
+    <section class="section section-tint" id="brand-kit" aria-labelledby="brand-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-en">BRAND &amp; MEDIA KIT</p>
+          <h2 class="section-title" id="brand-heading">ブランドガイドライン・プレスキット</h2>
+          <p class="section-desc">報道・紹介記事等でご利用いただける公式ロゴマークおよびコーポレートカラー規定です。</p>
+        </header>
+
+        <div class="brand-kit-grid reveal">
+          <div class="brand-kit-card">
+            <div>
+              <h3 class="ir-card-title">公式シンボルマーク・ロゴ規定</h3>
+              <p class="ir-card-sub">余白を確保し、縦横比を変更せずご使用ください。</p>
+              <div class="brand-logo-preview">
+                <img
+                  src="./assets/company_logo.webp"
+                  alt="TK. Mitou 公式シンボルマーク"
+                  width="68"
+                  height="68"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <strong style="font-size:1.1rem;color:#0b1f3a;">TK. Mitou</strong>
+                  <div style="font-size:0.78rem;color:#728096;margin-top:0.2rem;">公式タグライン：「余白に戯言を。」</div>
+                </div>
+              </div>
+            </div>
+            <div class="kit-links">
+              <a class="kit-dl-link" href="./assets/company_logo.webp" target="_blank" rel="noopener noreferrer">公式ロゴ画像（WebP） ↗</a>
+              <a class="kit-dl-link" href="./assets/ogp_tk_mitou.jpg" target="_blank" rel="noopener noreferrer">SNSシェア用バナー（1200×630） ↗</a>
+            </div>
+          </div>
+
+          <div class="brand-kit-card">
+            <div>
+              <h3 class="ir-card-title">コーポレートカラー規定</h3>
+              <p class="ir-card-sub">各カラーをクリックするとカラーコードをコピーできます。</p>
+              <div class="swatch-grid">
+                <button type="button" class="swatch-btn" data-copy-hex="#0B1F3A">
+                  <span class="swatch-dot" style="background-color:#0B1F3A;"></span>
+                  <span><span class="swatch-name">Mitou Navy</span><span class="swatch-hex">#0B1F3A</span></span>
+                </button>
+                <button type="button" class="swatch-btn" data-copy-hex="#164075">
+                  <span class="swatch-dot" style="background-color:#164075;"></span>
+                  <span><span class="swatch-name">Corporate Blue</span><span class="swatch-hex">#164075</span></span>
+                </button>
+                <button type="button" class="swatch-btn" data-copy-hex="#C9A441">
+                  <span class="swatch-dot" style="background-color:#C9A441;"></span>
+                  <span><span class="swatch-name">Olympus Gold</span><span class="swatch-hex">#C9A441</span></span>
+                </button>
+                <button type="button" class="swatch-btn" data-copy-hex="#FFFFFF">
+                  <span class="swatch-dot" style="background-color:#FFFFFF;"></span>
+                  <span><span class="swatch-name">Void White</span><span class="swatch-hex">#FFFFFF</span></span>
+                </button>
+              </div>
+            </div>
+            <p id="brand-copy-toast" class="copy-toast" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Recruit -->
     <section class="recruit-section" id="recruit" aria-labelledby="recruit-heading">
       <svg class="recruit-bg-decor" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <circle cx="200" cy="200" r="180" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="8 8" />
@@ -1217,12 +1515,13 @@
           <a href="#business">事業内容</a>
           <a href="#philosophy">企業理念</a>
           <a href="#message">代表者・代理人挨拶</a>
-          <a href="#organization">組織図</a>
+          <a href="#organization">組織図・役員一覧</a>
           <a href="#works">社史・公開作品</a>
-          <a href="#ir-esg">IR・サステナビリティ</a>
+          <a href="#ir-esg">IR・中期経営計画・ESG</a>
           <a href="#congo">コンゴの予定</a>
           <a href="#profile">組織概要・アクセス</a>
-          <a href="#welfare">福利厚生</a>
+          <a href="#welfare">充実の福利厚生</a>
+          <a href="#brand-kit">ブランド・プレスキット</a>
           <a href="#faq">よくある質問・窓口</a>
           <a href="#recruit">採用情報</a>
           <a
@@ -1235,10 +1534,13 @@
         </nav>
       </div>
 
-      <div class="footer-legal-bar" aria-label="規約・ポリシー">
+      <div class="footer-legal-bar" aria-label="規約・ポリシー・公告">
         <button type="button" class="footer-legal-btn" data-legal-doc="privacy">プライバシーポリシー</button>
         <button type="button" class="footer-legal-btn" data-legal-doc="sitepolicy">サイトポリシー</button>
         <button type="button" class="footer-legal-btn" data-legal-doc="disclaimer">免責事項</button>
+        <button type="button" class="footer-legal-btn" data-legal-doc="publicnotice">電子公告</button>
+        <button type="button" class="footer-legal-btn" data-legal-doc="security">情報セキュリティ基本方針</button>
+        <button type="button" class="footer-legal-btn" data-legal-doc="antisocial">反社会的勢力に対する基本方針</button>
       </div>
 
       <div class="footer-bottom">
@@ -1247,6 +1549,32 @@
       </div>
     </div>
   </footer>
+
+  <!-- Corporate Site Search Modal -->
+  <div id="search-modal-backdrop" class="corp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="corp-modal">
+      <div class="corp-modal-head">
+        <h3 id="search-modal-title" class="corp-modal-title">サイト内検索</h3>
+        <button id="search-modal-close" class="corp-modal-close" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="corp-modal-body">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#728096" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input
+            id="site-search-input"
+            class="search-input"
+            type="search"
+            placeholder="キーワードを入力（例：コンゴ、家賃、ディオニュソス、株価）"
+            autocomplete="off"
+          />
+        </div>
+        <ul id="site-search-results" class="search-results" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
 
   <!-- Corporate Policy Modal -->
   <div id="corp-modal-backdrop" class="corp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="corp-modal-title" hidden>
@@ -1269,6 +1597,6 @@
 
   <button id="page-top-btn" class="page-top-btn" type="button" aria-label="ページ上部へ戻る">↑</button>
 
-  <script src="./main.js?v=20261229f"></script>
+  <script src="./main.js?v=20261229g"></script>
 </body>
 </html>
