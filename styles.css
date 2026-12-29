@@ -1174,6 +1174,359 @@ button {
 .message-sign-org { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
 .message-sign-name { margin: 0.2rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--navy-900); }
 
+.message-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.exec-photo-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.message-quote-proxy {
+  margin: 0;
+  padding: 2.25rem 1.75rem;
+  background-color: var(--bg-tint);
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: var(--navy-900);
+}
+
+.message-proxy-note {
+  margin: 1.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Corporate Organization Chart (組織図)
+   ========================================================================== */
+
+.org-chart-wrap {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-card);
+}
+
+.org-tier-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.org-node-root {
+  min-width: 260px;
+  background-color: var(--navy-900);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.16);
+}
+
+.org-node-role {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.org-node-name {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+.org-stem {
+  width: 2px;
+  height: 28px;
+  background-color: #b8c4d6;
+  margin-inline: auto;
+}
+
+.org-mid-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.org-node-proxy {
+  min-width: 310px;
+  background-color: var(--navy-700);
+  color: #ffffff;
+  border: 2px solid var(--gold-accent);
+  border-radius: var(--radius-sm);
+  padding: 1.05rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(22, 64, 117, 0.18);
+}
+
+.org-node-audit {
+  min-width: 220px;
+  background-color: var(--bg-tint);
+  border: 1px dashed #9fb0c7;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.25rem;
+  text-align: center;
+}
+
+.org-node-audit .org-node-role {
+  color: var(--text-muted);
+}
+
+.org-node-audit .org-node-name {
+  font-size: 0.94rem;
+  color: var(--navy-900);
+}
+
+.org-bus-bar {
+  width: 88%;
+  max-width: 920px;
+  height: 2px;
+  background-color: #b8c4d6;
+  margin-inline: auto;
+}
+
+.org-dept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem 1rem;
+  margin-top: 1.25rem;
+  position: relative;
+}
+
+.org-dept-card {
+  position: relative;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.org-dept-card::before {
+  content: "";
+  position: absolute;
+  top: -1.25rem;
+  left: 50%;
+  width: 2px;
+  height: 1.25rem;
+  background-color: #b8c4d6;
+  transform: translateX(-50%);
+}
+
+.org-dept-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.org-dept-head {
+  background-color: var(--bg-table-th);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-align: center;
+}
+
+.org-dept-body {
+  padding: 0.85rem 0.85rem 0.95rem;
+  background-color: var(--bg-white);
+  text-align: center;
+}
+
+.org-dept-title {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.48rem;
+  background-color: var(--navy-soft);
+  color: var(--navy-700);
+  border-radius: 2px;
+  margin-bottom: 0.35rem;
+}
+
+.org-dept-chief {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.org-dept-concurrent {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.org-chart-note {
+  margin: 1.65rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Section Feature Visual Banner (Business / ESG / Welfare Illustrations)
+   ========================================================================== */
+
+.section-visual-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.75rem;
+}
+
+.section-visual-media {
+  overflow: hidden;
+  background-color: #eef3f9;
+}
+
+.section-visual-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease);
+}
+
+.section-visual-banner:hover .section-visual-media img {
+  transform: scale(1.03);
+}
+
+.section-visual-copy {
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.section-visual-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  background-color: var(--navy-soft);
+  color: var(--navy-700);
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-radius: 2px;
+}
+
+.section-visual-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.45;
+}
+
+.section-visual-text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Welfare & Benefits (福利厚生：全項目「無」)
+   ========================================================================== */
+
+.welfare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.welfare-item-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.welfare-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.welfare-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.welfare-item-cat {
+  font-family: var(--font-en);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.welfare-item-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.welfare-item-val {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 34px;
+  padding-inline: 0.65rem;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  flex-shrink: 0;
+}
+
+.welfare-note {
+  margin: 1.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
 /* ==========================================================================
    History Timeline & Works (社史・公開作品)
    ========================================================================== */
@@ -1874,8 +2227,9 @@ button {
 @media (max-width: 960px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-flex; }
-  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .business-grid, .esg-grid, .ir-grid, .faq-contact-grid,
+  .metrics-grid, .org-dept-grid, .welfare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .org-bus-bar, .org-dept-card::before { display: none; }
+  .business-grid, .esg-grid, .ir-grid, .faq-contact-grid, .section-visual-banner,
   .topics-bar, .philosophy-layout, .message-grid, .work-card,
   .congo-body-grid, .hq-banner, .footer-top { grid-template-columns: 1fr; }
   .topics-head { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.75rem; padding: 0.85rem 1.25rem; }
@@ -1888,7 +2242,8 @@ button {
   .utility-left .utility-hours, .utility-divider { display: none; }
   .hero { min-height: 480px; }
   .hero-overlay { background: linear-gradient(180deg, rgba(11, 31, 58, 0.88) 0%, rgba(11, 31, 58, 0.82) 100%); }
-  .mvv-grid, .congo-all-list { grid-template-columns: 1fr; }
+  .mvv-grid, .congo-all-list, .org-dept-grid, .welfare-grid { grid-template-columns: 1fr; }
+  .org-node-root, .org-node-proxy, .org-node-audit { min-width: 0; width: 100%; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
   .topics-item a { flex-wrap: wrap; gap: 0.4rem 0.65rem; }
   .corp-table, .corp-table tbody, .corp-table tr, .corp-table th, .corp-table td { display: block; width: 100%; }
