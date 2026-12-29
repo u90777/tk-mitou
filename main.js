@@ -1,9 +1,10 @@
 /**
- * TK. Mitou — Official Corporate Website Interactive Script
+ * TK. Mitou — Official Corporate Website Interactive Script (Enterprise Edition)
  * - Dynamic Republic of the Congo closest-holiday calculator & proximity gauge
- * - Top NEWS bar sync & full-year Congo holiday drawer highlighting
- * - Scroll progress indicator, active nav tracking, scroll-reveal observer
- * - Corporate KPI count-up animation & Page-Top button
+ * - Top NEWS bar filter tabs & Congo schedule sync
+ * - Working utility bar Font Size switcher (小 / 中 / 大)
+ * - Corporate KPI count-up animation, scroll progress bar, active nav tracking
+ * - Legal policy modals (Privacy Policy, Site Policy, Disclaimer) & Cookie notice
  */
 
 (() => {
@@ -23,13 +24,34 @@
     { month: 12, day: 25, name: 'クリスマス' },
   ];
 
+  const LEGAL_DOCS = {
+    privacy: {
+      title: 'プライバシーポリシー',
+      paragraphs: [
+        'TK. Mitou（以下「当組織」）は、バリュー「空虚であれ。」の精神に基づき、利用者の個人情報を積極的に収集・蓄積・利用いたしません。',
+        '当サイトにはアカウント登録機能や入力フォームが存在しないため、個人情報管理台帳の内容は原則として「無」となります。',
+        'なお、外部リンク先（『ひとつぶのすな〜こまどりのいかり〜』配布サイト等）における取り扱いについては、遷移先の規定をご確認ください。',
+      ],
+    },
+    sitepolicy: {
+      title: 'サイトポリシー・ご利用条件',
+      paragraphs: [
+        '当ウェブサイトは TK. Mitou（本社所在地：オリュンポス山）により運営されています。',
+        '当サイト内の表記は「余白に戯言を。」「便所の落書き。」という理念体系のもと掲載されており、予告なく内容の更新または空虚化を行う場合があります。',
+        '営業時間（丑三つ時から酔いが冷めるまで）以外であっても、静的サイトとして閲覧可能です。',
+      ],
+    },
+    disclaimer: {
+      title: '免責事項',
+      paragraphs: [
+        '当サイトに掲載されている「コンゴの予定」は、コンゴ共和国（ブラザヴィル）の主要祝日6日程から現在日付に最も近いものを自動表示するものであり、コンゴ民主共和国とは異なります。',
+        '当組織の年間売上高・資本金・主要取引先・採用情報・代表者に関する記述は設立時点の公式情報に基づきます。',
+      ],
+    },
+  };
+
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-  /**
-   * 現在の日付から最も日数の近いコンゴ共和国の祝日を算出する。
-   * 年またぎにも対応し、距離が等しい場合は未来側（当日以降）を優先する。
-   * @param {Date} referenceDate
-   */
   function getClosestCongoHoliday(referenceDate = new Date()) {
     const today = new Date(
       referenceDate.getFullYear(),
@@ -94,7 +116,6 @@
     }
     if (deltaEl) deltaEl.textContent = deltaText;
 
-    // Proximity meter (max gap between holidays is ~60 days)
     const proximityPct = Math.max(8, Math.min(100, Math.round((1 - closest.absDays / 65) * 100)));
     if (meterPctEl) meterPctEl.textContent = `近接度 ${proximityPct}%`;
     if (meterFillEl) {
@@ -103,7 +124,6 @@
       }, 240);
     }
 
-    // Update floating top NEWS bar
     const topicDateEl = document.getElementById('topic-congo-date');
     const topicTextEl = document.getElementById('topic-congo-text');
     if (topicDateEl) {
@@ -113,7 +133,6 @@
       topicTextEl.textContent = `コンゴ共和国：${closest.month}月${closest.day}日「${closest.name}」（${deltaText}）`;
     }
 
-    // Populate reference list drawer with active highlight on closest holiday
     const listEl = document.getElementById('congo-all-list');
     if (listEl) {
       listEl.innerHTML = '';
@@ -129,10 +148,44 @@
     }
   }
 
-  /**
-   * Corporate KPI Counter Animation ("数字で見る TK. Mitou")
-   * Rolls numbers smoothly into their final target (including dramatic 0s!)
-   */
+  function setupFontSizeSwitcher() {
+    const buttons = document.querySelectorAll('[data-fs]');
+    if (!buttons.length) return;
+
+    const applySize = (size) => {
+      document.documentElement.setAttribute('data-font-size', size);
+      buttons.forEach((btn) => {
+        const active = btn.dataset.fs === size;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applySize(btn.dataset.fs));
+    });
+  }
+
+  function setupNewsFilter() {
+    const tabs = document.querySelectorAll('[data-news-filter]');
+    const items = document.querySelectorAll('.topics-item[data-category]');
+    if (!tabs.length || !items.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.newsFilter;
+        tabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle('is-active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+        items.forEach((item) => {
+          item.hidden = filter !== 'all' && item.dataset.category !== filter;
+        });
+      });
+    });
+  }
+
   function setupCountUpMetrics() {
     const counters = document.querySelectorAll('[data-count-target]');
     if (!counters.length) return;
@@ -279,6 +332,63 @@
     });
   }
 
+  function setupLegalModal() {
+    const backdrop = document.getElementById('corp-modal-backdrop');
+    const titleEl = document.getElementById('corp-modal-title');
+    const bodyEl = document.getElementById('corp-modal-body');
+    const closeBtn = document.getElementById('corp-modal-close');
+    const triggers = document.querySelectorAll('[data-legal-doc]');
+
+    if (!backdrop || !titleEl || !bodyEl || !closeBtn) return;
+
+    const closeModal = () => {
+      backdrop.hidden = true;
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const doc = LEGAL_DOCS[btn.dataset.legalDoc];
+        if (!doc) return;
+        titleEl.textContent = doc.title;
+        bodyEl.innerHTML = doc.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        backdrop.hidden = false;
+        closeBtn.focus();
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeModal();
+    });
+  }
+
+  function setupCookieBanner() {
+    const banner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('cookie-accept-btn');
+    if (!banner || !acceptBtn) return;
+
+    let dismissed = false;
+    try {
+      dismissed = window.localStorage.getItem('tk_mitou_cookie_ok') === '1';
+    } catch (_) {
+      dismissed = false;
+    }
+
+    if (!dismissed) {
+      banner.hidden = false;
+    }
+
+    acceptBtn.addEventListener('click', () => {
+      banner.hidden = true;
+      try {
+        window.localStorage.setItem('tk_mitou_cookie_ok', '1');
+      } catch (_) {}
+    });
+  }
+
   function setupMobileNav() {
     const toggle = document.getElementById('menu-toggle');
     const drawer = document.getElementById('nav-mobile');
@@ -308,10 +418,14 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderCongoSchedule();
+    setupFontSizeSwitcher();
+    setupNewsFilter();
     setupCountUpMetrics();
     setupScrollReveal();
     setupScrollChrome();
     setupFaqAccordion();
+    setupLegalModal();
+    setupCookieBanner();
     setupMobileNav();
   });
 })();
