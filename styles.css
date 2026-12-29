@@ -2023,16 +2023,16 @@ button {
 .faq-item { border-bottom: 1px solid var(--border); background-color: var(--bg-white); transition: background-color 0.2s; }
 .faq-item:hover { background-color: #fafbfd; }
 .faq-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.35rem 0.75rem; text-align: left; }
-.faq-q-wrap { display: flex; align-items: center; gap: 0.9rem; }
-.faq-badge { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 2px; font-family: var(--font-en); font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+.faq-q-wrap { display: flex; align-items: flex-start; gap: 0.9rem; }
+.faq-badge { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 2px; font-family: var(--font-en); font-size: 0.85rem; font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
 .faq-badge-q { background-color: var(--navy-700); color: #ffffff; }
 .faq-badge-a { background-color: var(--bg-table-th); color: var(--navy-900); }
-.faq-question { font-size: 1rem; font-weight: 600; color: var(--navy-900); }
-.faq-chevron { font-size: 1.25rem; color: var(--text-muted); transition: transform 0.28s var(--ease); }
+.faq-question { font-size: 1rem; font-weight: 600; color: var(--navy-900); line-height: 1.55; }
+.faq-chevron { font-size: 1.25rem; color: var(--text-muted); transition: transform 0.28s var(--ease); flex-shrink: 0; }
 .faq-trigger[aria-expanded="true"] .faq-chevron { transform: rotate(45deg); }
 .faq-answer-panel { overflow: hidden; transition: max-height 0.35s var(--ease), opacity 0.3s var(--ease); }
-.faq-answer-inner { display: flex; align-items: center; gap: 0.9rem; padding: 0 0.75rem 1.5rem; }
-.faq-answer-text { margin: 0; font-size: 0.98rem; color: var(--text-main); }
+.faq-answer-inner { display: flex; align-items: flex-start; gap: 0.9rem; padding: 0 0.75rem 1.5rem; }
+.faq-answer-text { margin: 0; font-size: 0.95rem; color: var(--text-main); line-height: 1.8; }
 
 .contact-card {
   background-color: var(--bg-tint);
