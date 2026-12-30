@@ -3473,8 +3473,563 @@ a.business-card:hover .business-more {
   margin: 0;
 }
 
+/* ==========================================================================
+   Dedicated Page — Divine Capital Consulting (consulting.html)
+   ========================================================================== */
+
+.con-hero {
+  position: relative;
+  background: linear-gradient(135deg, #071528 0%, #0b1f3a 58%, #143666 100%);
+  color: #ffffff;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  overflow: hidden;
+}
+
+.con-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.con-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.con-hero-eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e6c972;
+  margin-bottom: 1.15rem;
+}
+
+.con-eyebrow-sep {
+  opacity: 0.45;
+}
+
+.con-hero-title {
+  margin: 0 0 1.35rem;
+  font-family: "Noto Serif JP", var(--font-sans);
+  font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+}
+
+.con-hero-accent {
+  color: #f0d788;
+}
+
+.con-hero-lead {
+  max-width: 760px;
+  margin: 0 0 1.85rem;
+  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  line-height: 1.95;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.con-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.con-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.con-metric {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+}
+
+.con-metric-label {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.35rem;
+}
+
+.con-metric-num {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.con-metric-num small {
+  font-size: 0.92rem;
+  margin-left: 0.15rem;
+  color: #e6c972;
+}
+
+.con-metric-sub {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 3-Stage Evolution: 人材 -> 人財 -> 神財 */
+.evo-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+  margin-bottom: 2.75rem;
+}
+
+.evo-arrow {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-en);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+
+.evo-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.evo-card-divine {
+  background: linear-gradient(180deg, #0b1f3a 0%, #102d54 100%);
+  border-color: var(--gold-accent);
+  border-top: 4px solid var(--gold-accent);
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(11, 31, 58, 0.18);
+}
+
+.evo-step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.evo-card-divine .evo-step-bar {
+  color: #e6c972;
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.evo-kanji {
+  margin: 1rem 0 0.2rem;
+  font-family: "Noto Serif JP", var(--font-sans);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.2;
+}
+
+.evo-card-divine .evo-kanji {
+  color: #f4de94;
+}
+
+.evo-sub {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy-700);
+}
+
+.evo-card-divine .evo-sub {
+  color: #ffffff;
+}
+
+.evo-desc {
+  margin: 0 0 1.2rem;
+  font-size: 0.85rem;
+  line-height: 1.85;
+  color: var(--text-sub);
+  flex: 1;
+}
+
+.evo-card-divine .evo-desc {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.evo-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.evo-tags li {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  background: var(--bg-tint);
+  color: var(--navy-900);
+  border: 1px solid var(--border);
+}
+
+.evo-card-divine .evo-tags li {
+  background: rgba(201, 164, 65, 0.18);
+  color: #f7e6ad;
+  border-color: rgba(201, 164, 65, 0.45);
+}
+
+/* Comparison Matrix Table */
+.con-table-wrap {
+  overflow-x: auto;
+}
+
+.con-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.con-matrix th,
+.con-matrix td {
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.7;
+}
+
+.con-matrix thead th {
+  background: var(--bg-table-th);
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.con-matrix tbody th {
+  background: #f9fbfd;
+  color: var(--navy-900);
+  font-weight: 600;
+  width: 190px;
+}
+
+.con-matrix th.is-divine {
+  background: var(--navy-900);
+  color: #f0d788;
+}
+
+.con-matrix td.is-divine {
+  background: #f6f9ff;
+  color: var(--navy-900);
+}
+
+/* 4 Pillars of Corporate Deity */
+.deity-pillar-grid,
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.deity-pillar-card,
+.solution-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.6rem;
+  box-shadow: var(--shadow-card);
+}
+
+.deity-pillar-num {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-accent);
+  margin-bottom: 0.45rem;
+}
+
+.deity-pillar-title,
+.solution-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.45;
+}
+
+.deity-pillar-text,
+.solution-text {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-sub);
+  line-height: 1.85;
+}
+
+.solution-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.solution-code {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy-700);
+}
+
+.solution-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  background: var(--navy-soft);
+  color: var(--navy-900);
+}
+
+.con-track-bar {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+}
+
+.con-track-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.con-track-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.con-track-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.con-track-value small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+/* 4-Step Process */
+.process-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.process-step {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy-700);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.process-num {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy-700);
+  margin-bottom: 0.45rem;
+}
+
+.process-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.45;
+}
+
+.process-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+/* Consultation Inquiry Punchline Card */
+.con-punchline-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy-900);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  box-shadow: var(--shadow-bar);
+}
+
+.con-punchline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.con-punchline-kicker {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--navy-700);
+  margin-bottom: 0.25rem;
+}
+
+.con-punchline-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.con-status-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #fdf2f2;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+}
+
+.con-contact-spec {
+  margin: 0 0 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.con-contact-spec > div {
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.con-contact-spec dt {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.con-contact-spec dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.con-contact-spec dd.is-void {
+  color: var(--navy-900);
+}
+
+.con-punchline-conclusion {
+  background: #f8fafd;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy-900);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.65rem;
+}
+
+.con-conclusion-lead {
+  margin: 0 0 0.55rem;
+  font-size: 0.98rem;
+  color: var(--navy-900);
+}
+
+.con-conclusion-body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.88;
+  color: var(--text-sub);
+}
+
+.con-punchline-action {
+  text-align: center;
+}
+
+.con-book-result {
+  margin-top: 1.1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: #fff8eb;
+  border: 1px solid #e6cb86;
+  color: #5c430d;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.con-book-result.is-pop {
+  animation: eulogyFadeIn 0.3s var(--ease);
+}
+
+.con-back-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg-layer, .hero-anim, .hero-scroll-track::after, .live-dot, .recruit-bg-decor, .eulogy-card.is-fresh {
+  .hero-bg-layer, .hero-anim, .hero-scroll-track::after, .live-dot, .recruit-bg-decor, .eulogy-card.is-fresh, .con-book-result.is-pop {
     animation: none; opacity: 1; transform: none;
   }
   .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
@@ -3483,12 +4038,15 @@ a.business-card:hover .business-more {
 @media (max-width: 960px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-flex; }
-  .metrics-grid, .org-dept-grid, .welfare-grid, .stakeholder-grid, .cert-grid, .ir-calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics-grid, .org-dept-grid, .welfare-grid, .stakeholder-grid, .cert-grid, .ir-calendar-grid,
+  .con-hero-metrics, .process-steps, .con-contact-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .org-bus-bar, .org-dept-card::before { display: none; }
   .business-grid, .esg-grid, .ir-grid, .faq-contact-grid, .section-visual-banner,
   .stock-body, .midterm-phases, .brand-kit-grid, .dio-hero-grid,
+  .evo-stages, .deity-pillar-grid, .solution-grid, .con-track-bar,
   .topics-bar, .philosophy-layout, .message-grid, .work-card,
   .congo-body-grid, .hq-banner, .footer-top { grid-template-columns: 1fr; }
+  .evo-arrow { transform: rotate(90deg); padding-block: 0.15rem; }
   .dio-portrait-frame { max-width: 280px; width: 100%; margin-inline: auto; }
   .topics-head { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.75rem; padding: 0.85rem 1.25rem; }
   .exec-card { max-width: 220px; width: 100%; margin-inline: auto; }
@@ -3528,7 +4086,8 @@ a.business-card:hover .business-more {
   .hero-overlay { background: linear-gradient(180deg, rgba(11, 31, 58, 0.86) 0%, rgba(11, 31, 58, 0.8) 100%); }
   .mvv-grid, .congo-all-list, .org-dept-grid, .welfare-grid,
   .stakeholder-grid, .cert-grid, .ir-calendar-grid, .swatch-grid,
-  .dio-quick-facts, .dio-timeline-item { grid-template-columns: 1fr; }
+  .dio-quick-facts, .dio-timeline-item,
+  .con-hero-metrics, .process-steps, .con-contact-spec { grid-template-columns: 1fr; }
   .dio-time-col { text-align: left; display: flex; align-items: baseline; justify-content: space-between; }
   .tribute-essay-head { flex-direction: column; gap: 0.75rem; }
   .dio-parody-inner { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
