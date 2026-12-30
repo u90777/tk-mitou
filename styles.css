@@ -789,8 +789,8 @@ button {
 
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
 .metric-card {
@@ -4040,6 +4040,7 @@ a.business-card:hover .business-more {
   .menu-toggle { display: inline-flex; }
   .metrics-grid, .org-dept-grid, .welfare-grid, .stakeholder-grid, .cert-grid, .ir-calendar-grid,
   .con-hero-metrics, .process-steps, .con-contact-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .org-bus-bar, .org-dept-card::before { display: none; }
   .business-grid, .esg-grid, .ir-grid, .faq-contact-grid, .section-visual-banner,
   .stock-body, .midterm-phases, .brand-kit-grid, .dio-hero-grid,
