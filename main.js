@@ -45,7 +45,7 @@
     disclaimer: {
       title: '免責事項',
       paragraphs: [
-        '当サイトに掲載されている「コンゴの予定」は、コンゴ共和国（ブラザヴィル）の法定祝日全10日程（固定7日・移動祝日3日）から現在日付に最も近いものを自動表示するものであり、コンゴ民主共和国とは異なります。',
+        '当サイトに掲載されている「コンゴの予定」は、コンゴの法定祝日全10日程（固定7日・移動祝日3日）から現在日付に最も近いものを自動表示するものです。',
         '当組織の年間売上高・資本金・主要取引先・採用情報・代表者に関する記述は設立時点の公式情報に基づきます。',
       ],
     },
@@ -192,13 +192,13 @@
       topicDateEl.textContent = `${closest.year}.${pad2(closest.month)}.${pad2(closest.day)}`;
     }
     if (topicTextEl) {
-      topicTextEl.textContent = `コンゴ共和国：${closest.month}月${closest.day}日「${closest.name}」（${deltaText}）`;
+      topicTextEl.textContent = `コンゴ：${closest.month}月${closest.day}日「${closest.name}」（${deltaText}）`;
     }
 
     const displayYear = closest.year;
     const summaryEl = document.getElementById('congo-drawer-summary');
     if (summaryEl) {
-      summaryEl.textContent = `コンゴ共和国の年間法定祝日一覧（${displayYear}年・全10日程）を表示`;
+      summaryEl.textContent = `コンゴの年間法定祝日一覧（${displayYear}年・全10日程）を表示`;
     }
 
     const listEl = document.getElementById('congo-all-list');
@@ -511,7 +511,7 @@
       { title: '組織図・役員一覧', desc: '代表者 無 → 代表者代理人 兼 社長 ソフィスト・ディオニュソス（全8部門の部長兼任）', href: '#organization', keys: '組織図 役員 社長 部長 兼任 経営企画 総務 人事 財務 法務 情シス ディオニュソス' },
       { title: '社史・公開作品『ひとつぶのすな』', desc: '2026年12月19日設立・公開／Android・PC対応／無料RPG', href: '#works', keys: '社史 沿革 作品 ゲーム ひとつぶのすな こまどり ベニ ダウンロード Android PC' },
       { title: 'IR情報・株価・中期経営計画 TK. 2030・ESG', desc: '証券コード0000・株価0円・決算期無・統合報告書・ガバナンス認証', href: '#ir-esg', keys: 'IR 株価 株式 決算 売上 資本金 0円 中期経営計画 2030 ESG ガバナンス 認証' },
-      { title: 'コンゴの予定（法定祝日 全10日程）', desc: 'コンゴ共和国の法定祝日から現在日に最も近い日程を自動表示', href: '#congo', keys: 'コンゴ 祝日 予定 元日 メーデー 共和国記念日 復活祭 クリスマス' },
+      { title: 'コンゴの予定（Congo schedule）', desc: 'コンゴの予定について、現在の日付に最も近い日程を自動掲載', href: '#congo', keys: 'コンゴ Congo schedule 祝日 予定 元日 メーデー 共和国記念日 復活祭 クリスマス' },
       { title: '組織概要・本社アクセス', desc: '設立日・資本金0円・社員0人（神1柱）・離職率0%・本社所在地・営業時間・加盟団体', href: '#profile', keys: '組織概要 会社概要 資本金 社員 神 離職率 0% 営業時間 本社 アクセス 十二柱' },
       { title: '充実の福利厚生（全12項目）', desc: '社会保険・家賃補助・交通費・賞与・退職金・有給などの導入状況', href: '#welfare', keys: '福利厚生 家賃補助 住宅手当 交通費 社会保険 賞与 退職金 有給 無' },
       { title: 'ブランド・プレスキット', desc: '公式TKロゴ・ブランドカラー規定（ワンクリックコピー）・OGP素材', href: '#brand-kit', keys: 'ブランド ロゴ カラー プレスキット OGP 素材' },
