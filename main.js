@@ -503,6 +503,7 @@
 
     const index = [
       { title: '事業内容（OUR BUSINESS）', desc: 'デジタルゲーム配信・神財コンサルティング・余白研究・コンゴ祝日モニタリング', href: '#business', keys: '事業 ゲーム 配信 神財 コンサルティング 人材 余白 戯言 コンゴ' },
+      { title: '余白・戯言研究事業（note） ↗', desc: '公式 note（note.com/u2626）へ移動して研究記録・戯言を読む', href: 'https://note.com/u2626', keys: '余白 戯言 研究 note ノート 記事 ブログ 落書き' },
       { title: '企業理念（MVV）', desc: 'パーパス：TK. ／ ビジョン：余白に戯言を。 ／ ミッション：無駄な落書き。 ／ バリュー：空虚であれ。', href: '#philosophy', keys: '理念 パーパス ビジョン ミッション バリュー 空虚 落書き 戯言 TK' },
       { title: '代表者挨拶・代表者代理人挨拶', desc: '代表者 無 ／ 代表者代理人 ソフィスト・ディオニュソス（石膏頭）', href: '#message', keys: '挨拶 代表者 無 代理人 ソフィスト ディオニュソス 運命 慈愛 石膏' },
       { title: '組織図・役員一覧', desc: '代表者 無 → 代表者代理人 ソフィスト・ディオニュソス（全8部門の部長兼任）', href: '#organization', keys: '組織図 役員 部長 兼任 経営企画 総務 人事 財務 法務 情シス ディオニュソス' },
@@ -528,10 +529,10 @@
       }
 
       resultsEl.innerHTML = matched
-        .map(
-          (item) =>
-            `<li class="search-result-item"><a href="${item.href}"><span class="search-result-title">${item.title}</span><span class="search-result-desc">${item.desc}</span></a></li>`
-        )
+        .map((item) => {
+          const ext = item.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `<li class="search-result-item"><a href="${item.href}"${ext}><span class="search-result-title">${item.title}</span><span class="search-result-desc">${item.desc}</span></a></li>`;
+        })
         .join('');
 
       resultsEl.querySelectorAll('a').forEach((link) => {

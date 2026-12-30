@@ -946,7 +946,8 @@ button {
   gap: 0.4rem;
 }
 
-.business-more:hover {
+.business-more:hover,
+a.business-card:hover .business-more {
   text-decoration: underline;
 }
 
